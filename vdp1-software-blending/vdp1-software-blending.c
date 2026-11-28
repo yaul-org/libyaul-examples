@@ -183,7 +183,14 @@ _cmdt_list_clear_init(void)
 static void
 _cmdt_list_populate(void)
 {
-        vdp1_env_preamble_populate(_cmdt_list->cmdts, NULL);
+        static const vdp1_env_coords_t env_coords = {
+                .system_clip  = INT16_VEC2_INITIALIZER(SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1),
+                .user_clip_ul = INT16_VEC2_INITIALIZER(0, 0),
+                .user_clip_lr = INT16_VEC2_INITIALIZER(SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1),
+                .local        = INT16_VEC2_INITIALIZER(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+        };
+
+        vdp1_env_preamble_populate(_cmdt_list->cmdts, &env_coords);
 
         _cmdt_list_clear_init();
         _cmdt_list_sprite_init();
