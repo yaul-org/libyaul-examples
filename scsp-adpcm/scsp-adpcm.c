@@ -147,8 +147,8 @@ main(void)
         //using channel 0 to stream this sample, because somehow it has a monitor set to MOBUF
         SCSP16(0x2000+8) = sound_ram_offset>>16;
         SCSP16(0x2000+10) = sound_ram_offset;
-        int stream_file_size = adpcm_load_file("YAUL_P1.ADP",HWRAM(0x80000));
-        memcpy((void*)SCSPVP(sound_ram_offset),HWRAM(0x80000),stream_file_size);
+        int stream_file_size = adpcm_load_file("YAUL_P1.ADP",(void *)HWRAM(0x80000));
+        memcpy((void*)SCSPVP(sound_ram_offset),(void *)HWRAM(0x80000),stream_file_size);
         //keeping sound_ram_offset at this location for streaming
 
         int stream_unit_size = *((uint16_t*)HWRAM(0x80000));//fitching the unit size from the file
@@ -172,8 +172,8 @@ main(void)
                         switch (state){
                                 case -1:
                                         //loading first part
-                                        stream_file_size = adpcm_load_file("YAUL_P1.ADP",HWRAM(0x80000));
-                                        memcpy((void*)SCSPVP(sound_ram_offset),HWRAM(0x80000),stream_file_size);
+                                        stream_file_size = adpcm_load_file("YAUL_P1.ADP",(void *)HWRAM(0x80000));
+                                        memcpy((void*)SCSPVP(sound_ram_offset),(void *)HWRAM(0x80000),stream_file_size);
                                         next_file_num=2;
                                         state = 0;
                                         adcpm_play_sample(0,2);
@@ -181,7 +181,7 @@ main(void)
                                 case 0:
                                         //loading next part
                                         sprintf(buf,"YAUL_P%i.ADP",next_file_num);
-                                        adpcm_load_file(buf,HWRAM(0x80000));
+                                        adpcm_load_file(buf,(void *)HWRAM(0x80000));
                                         next_file_num++;
                                         state = 1;
                                         if (next_file_num == 23)
