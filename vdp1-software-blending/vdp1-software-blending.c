@@ -81,8 +81,8 @@ main(void)
                         render_state.coords.y += 5;
                 }
 
-                render_state.coords.x = clamp(render_state.coords.x, 0, 512 - flare_texture_dim.x);
-                render_state.coords.y = clamp(render_state.coords.y, 0, 512 - flare_texture_dim.y);
+                render_state.coords.x = clamp(render_state.coords.x, 0, SCREEN_WIDTH - flare_texture_dim.x);
+                render_state.coords.y = clamp(render_state.coords.y, 0, SCREEN_HEIGHT - flare_texture_dim.y);
 
                 vdp1_sync_cmdt_list_put(_cmdt_list, 0);
                 vdp1_sync_render();
